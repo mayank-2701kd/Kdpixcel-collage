@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="section-heading">
+            <span>Faculty</span>
+            <h2>Meet our academic experts</h2>
+        </div>
+        <div class="card-grid">
+            {% for teacher in faculty %}
+            <article class="info-card faculty-card">
+                <div class="faculty-avatar">
+                    {% if teacher.photo %}
+                        <img src="{{ teacher.photo.url }}" alt="{{ teacher }}">
+                    {% else %}
+                        <div class="placeholder-avatar">{{ teacher.first_name|first }}{{ teacher.last_name|first }}</div>
+                    {% endif %}
+                </div>
+                <div>
+                    <h3>{{ teacher }}</h3>
+                    <p class="title">{{ teacher.title }} - {{ teacher.department.name }}</p>
+                    <p>{{ teacher.bio }}</p>
+                </div>
+            </article>
+            {% empty %}
+            <p>No faculty members found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

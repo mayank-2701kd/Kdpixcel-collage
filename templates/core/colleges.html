@@ -1,0 +1,120 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="page-section pb-0">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <div class="glass-card p-4 p-lg-5">
+                    <span class="eyebrow">Explore Premier Colleges</span>
+                    <h1 class="display-5 fw-bold mb-3">Compare top colleges, rankings, placements, and fee structures.</h1>
+                    <p class="lead text-muted mb-0">Discover colleges that align with your academic goals, scholarships, scholarships, and industry outcomes.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-card p-4">
+                    <div class="hero-stat-box"><strong>{{ colleges.paginator.count|default:0 }}</strong><span>Colleges Listed</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-4">
+    <div class="container">
+        <div class="glass-card p-4 mb-4">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Search College</label>
+                    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="College name, location, rank">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Department</label>
+                    <select name="department" class="form-select">
+                        <option value="">All</option>
+                        {% for department in departments %}
+                        <option value="{{ department.pk }}" {% if department.pk|stringformat:'s' == department %}selected{% endif %}>{{ department.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Minimum Rating</label>
+                    <select name="rating" class="form-select">
+                        <option value="">Any</option>
+                        <option value="4.5" {% if rating == '4.5' %}selected{% endif %}>4.5+</option>
+                        <option value="4.0" {% if rating == '4.0' %}selected{% endif %}>4.0+</option>
+                        <option value="3.5" {% if rating == '3.5' %}selected{% endif %}>3.5+</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Sort</label>
+                    <select name="sort" class="form-select">
+                        <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Rating</option>
+                        <option value="fees_low" {% if sort == 'fees_low' %}selected{% endif %}>Fees Low</option>
+                        <option value="fees_high" {% if sort == 'fees_high' %}selected{% endif %}>Fees High</option>
+                        <option value="name" {% if sort == 'name' %}selected{% endif %}>Name</option>
+                    </select>
+                </div>
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-primary w-100">Search Colleges</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="row g-4">
+            {% for college in colleges %}
+            <div class="col-lg-4 col-md-6">
+                <article class="glass-card h-100 overflow-hidden">
+                    <div class="course-card-image">
+                        {% if college.image %}
+                        <img src="{{ college.image.url }}" alt="{{ college.name }}">
+                        {% else %}
+                        <div class="course-empty-image d-flex align-items-center justify-content-center text-primary"><i class="fa-solid fa-building-columns fs-1"></i></div>
+                        {% endif %}
+                    </div>
+                    <div class="course-card-body">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            {% if college.logo %}
+                            <img src="{{ college.logo.url }}" alt="{{ college.name }} logo" class="img-thumbnail" style="width:70px;height:70px;object-fit:cover;border-radius:18px;">
+                            {% else %}
+                            <div class="placeholder-avatar" style="width:70px;height:70px;border-radius:18px;display:grid;place-items:center;background:var(--primary-soft);">{{ college.name|slice:':2'|upper }}</div>
+                            {% endif %}
+                            <span class="badge-soft">{{ college.naac_grade|default:'A+' }}</span>
+                        </div>
+                        <h3 class="mt-3">{{ college.name }}</h3>
+                        <div class="text-muted small mb-3">{{ college.location }}</div>
+                        <div class="course-metadata">
+                            <div><span>NIRF</span><strong>{{ college.nirf_rank|default:'Top 20' }}</strong></div>
+                            <div><span>Fees</span><strong>{{ college.tuition_fees|default:'N/A' }}</strong></div>
+                            <div><span>Placement</span><strong>{{ college.placement_percentage|default:'94%' }}</strong></div>
+                            <div><span>Rating</span><strong>{{ college.rating }} ★</strong></div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <a href="{% url 'core:college-detail' college.slug %}" class="btn btn-sm btn-primary">View Details</a>
+                            <button class="btn btn-sm btn-outline-secondary">Compare</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><div class="glass-card p-4 text-muted">No colleges matched your search.</div></div>
+            {% endfor %}
+        </div>
+
+        {% if colleges.has_other_pages %}
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center gap-2">
+                {% if colleges.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ colleges.previous_page_number }}{% if q %}&q={{ q }}{% endif %}{% if department %}&department={{ department }}{% endif %}{% if rating %}&rating={{ rating }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}">Previous</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">Page {{ colleges.number }} of {{ colleges.paginator.num_pages }}</span></li>
+                {% if colleges.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ colleges.next_page_number }}{% if q %}&q={{ q }}{% endif %}{% if department %}&department={{ department }}{% endif %}{% if rating %}&rating={{ rating }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}">Next</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="page-section contact-page" id="contact">
+    <div class="container contact-grid">
+        <div class="contact-copy">
+            <div class="section-heading">
+                <span>Contact Us</span>
+                <h2>Reach out for admissions, partnerships, or campus support.</h2>
+            </div>
+            <p>Our team is ready to answer your questions about programs, enrollment, campus life, and facilities. Connect with us through email, phone, or visit the campus.</p>
+            <div class="contact-details">
+                <div><i class="fa-solid fa-envelope"></i><span>info@kdpixcel.edu</span></div>
+                <div><i class="fa-solid fa-phone"></i><span>+1 (555) 123-4567</span></div>
+                <div><i class="fa-solid fa-location-dot"></i><span>123 College Avenue, Cityville</span></div>
+            </div>
+        </div>
+        <form class="contact-form" method="post" action="#">
+            {% csrf_token %}
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your name" required>
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Your email" required>
+            <label>Message</label>
+            <textarea name="message" placeholder="Write your message" rows="5" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

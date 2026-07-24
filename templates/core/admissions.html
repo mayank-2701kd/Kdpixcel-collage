@@ -1,0 +1,48 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="page-section">
+    <div class="container admissions-grid">
+        <div class="admissions-copy">
+            <div class="section-heading">
+                <span>Admissions</span>
+                <h2>Apply for a course and start your college journey.</h2>
+            </div>
+            <p>Submit your details and our admissions team will contact you with next steps, scholarship options, and course information.</p>
+            <div class="admissions-highlights">
+                <div>
+                    <strong>Fast review</strong>
+                    <p>Applications processed in 48 hours.</p>
+                </div>
+                <div>
+                    <strong>Flexible intake</strong>
+                    <p>Multiple windows for fall and spring admissions.</p>
+                </div>
+            </div>
+        </div>
+        <div class="admissions-form-panel">
+            {% if messages %}
+            <div class="alert success">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+            {% endif %}
+            <form method="post" class="form-panel">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {{ form.full_name.label_tag }}
+                {{ form.full_name }}
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {{ form.phone.label_tag }}
+                {{ form.phone }}
+                {{ form.desired_course.label_tag }}
+                {{ form.desired_course }}
+                {{ form.message.label_tag }}
+                {{ form.message }}
+                <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

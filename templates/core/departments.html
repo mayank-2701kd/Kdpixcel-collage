@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="section-heading">
+            <span>Departments</span>
+            <h2>Academic teams driving student success</h2>
+        </div>
+        <div class="card-grid">
+            {% for department in departments %}
+            <article class="info-card department-card">
+                <h3>{{ department.name }}</h3>
+                <p>{{ department.description }}</p>
+                <p><strong>Head:</strong> {{ department.head }}</p>
+            </article>
+            {% empty %}
+            <p>No departments available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

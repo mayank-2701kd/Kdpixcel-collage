@@ -1,0 +1,321 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-banner">
+    <div class="container hero-wrap">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="hero-copy">
+                    <span class="eyebrow">Premium Campus Experience</span>
+                    <h1>Future-ready education, designed for next-generation learners.</h1>
+                    <p>Explore career-focused programs, placement insights, faculty expertise, scholarships, and campus experiences through a modern digital portal built for students, faculty, and administrators.</p>
+                    <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+                        <a href="{% url 'core:courses' %}" class="btn btn-primary">Explore Courses</a>
+                        <a href="{% url 'core:admissions' %}" class="btn btn-outline-primary">Admissions Open</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5" data-aos="fade-left">
+                <div class="hero-search glass-card">
+                    <div class="search-shell">
+                        <h3>Advanced Course Search</h3>
+                        <form method="get" action="{% url 'core:courses' %}" class="row g-2">
+                            <div class="col-12">
+                                <input type="text" name="q" class="form-control" placeholder="Course name, department, code">
+                            </div>
+                            <div class="col-md-6">
+                                <select name="department" class="form-select">
+                                    <option value="">Choose department</option>
+                                    {% for department in featured_departments %}
+                                    <option value="{{ department.pk }}">{{ department.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <select name="status" class="form-select">
+                                    <option value="">Admission status</option>
+                                    <option value="Open">Open</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100">Find Programs</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="container">
+        <div class="counter-grid row g-4">
+            <div class="col-md-3" data-aos="zoom-in"><div class="counter-card glass-card"><i class="fa-solid fa-user-graduate"></i><div class="counter" data-target="12000">0</div><span>Students</span></div></div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100"><div class="counter-card glass-card"><i class="fa-solid fa-chalkboard-user"></i><div class="counter" data-target="650">0</div><span>Faculty</span></div></div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200"><div class="counter-card glass-card"><i class="fa-solid fa-book-open-reader"></i><div class="counter" data-target="140">0</div><span>Courses</span></div></div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="counter-card glass-card"><i class="fa-solid fa-briefcase"></i><div class="counter" data-target="94">0</div><span>Placement %</span></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span>Featured Colleges</span>
+            <h2>Academic excellence across domains</h2>
+        </div>
+        <div class="row g-4 mt-3">
+            {% for college in featured_colleges %}
+            <div class="col-md-6 col-xl-3" data-aos="fade-up">
+                <div class="feature-card glass-card h-100">
+                    <div class="feature-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3>{{ college.name }}</h3>
+                    <p>{{ college.overview|truncatechars:120 }}</p>
+                    <div class="info-row"><span>NAAC</span><strong>{{ college.naac_grade|default:'A+' }}</strong></div>
+                    <div class="info-row"><span>NIRF</span><strong>{{ college.nirf_rank|default:'Top 20' }}</strong></div>
+                    <a href="{% url 'core:college-detail' college.slug %}" class="btn btn-sm btn-outline-primary mt-3">Explore College</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-muted">No featured colleges available yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span>Top Courses</span>
+            <h2>Choose high-impact programs</h2>
+        </div>
+        <div class="row g-4 mt-3">
+            {% for course in featured_courses %}
+            <div class="col-md-6 col-xl-4" data-aos="fade-up">
+                <div class="course-card glass-card h-100">
+                    <div class="course-thumb">
+                        {% if course.image %}
+                        <img src="{{ course.image.url }}" alt="{{ course.title }}">
+                        {% else %}
+                        <div class="placeholder-visual"><i class="fa-solid fa-graduation-cap"></i></div>
+                        {% endif %}
+                    </div>
+                    <div class="course-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge-soft">{{ course.department.name }}</span>
+                            <span class="text-muted small">{{ course.duration }}</span>
+                        </div>
+                        <h3>{{ course.title }}</h3>
+                        <p>{{ course.short_description|default:course.overview|truncatechars:120 }}</p>
+                        <div class="info-row"><span>Fees</span><strong>{{ course.annual_fees|default:'N/A' }}</strong></div>
+                        <div class="info-row"><span>Seats</span><strong>{{ course.total_seats }}</strong></div>
+                        <div class="info-row"><span>Rating</span><strong>{{ course.rating }} ★</strong></div>
+                        <a href="{% url 'core:course-detail' course.slug %}" class="btn btn-primary w-100 mt-3">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span>Popular Departments</span>
+            <h2>Academic domains driving student success</h2>
+        </div>
+        <div class="row g-4 mt-3">
+            {% for department in featured_departments %}
+            <div class="col-md-6 col-xl-4" data-aos="fade-up">
+                <div class="feature-card glass-card h-100">
+                    <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>{{ department.name }}</h3>
+                    <p>{{ department.description|truncatechars:130 }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="glass-card section-card h-100">
+                    <h2>Placement Statistics</h2>
+                    <div class="progress-list">
+                        <div class="progress-item"><span>Engineering</span><div class="progress"><div style="width: 92%"></div></div></div>
+                        <div class="progress-item"><span>Management</span><div class="progress"><div style="width: 87%"></div></div></div>
+                        <div class="progress-item"><span>Computer Science</span><div class="progress"><div style="width: 95%"></div></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="glass-card section-card h-100">
+                    <h2>Scholarship & Financial Aid</h2>
+                    <p>Merit scholarships, need-based support, alumni grants, and placement-linked assistance programs designed to reduce academic barriers.</p>
+                    <a href="{% url 'core:admissions' %}" class="btn btn-outline-primary">Know More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span>Top Recruiters</span>
+            <h2>Industry partners shaping careers</h2>
+        </div>
+        <div class="row g-3 mt-2 logo-row">
+            <div class="col-6 col-md-3"><div class="glass-card logo-box"><i class="fa-brands fa-google"></i> Google</div></div>
+            <div class="col-6 col-md-3"><div class="glass-card logo-box"><i class="fa-brands fa-microsoft"></i> Microsoft</div></div>
+            <div class="col-6 col-md-3"><div class="glass-card logo-box"><i class="fa-brands fa-amazon"></i> Amazon</div></div>
+            <div class="col-6 col-md-3"><div class="glass-card logo-box"><i class="fa-brands fa-meta"></i> Meta</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span>Campus Gallery</span>
+            <h2>Snapshots from the campus experience</h2>
+        </div>
+        <div class="row g-3 mt-2">
+            <div class="col-md-4"><div class="gallery-tile" style="background:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80') center/cover"></div></div>
+            <div class="col-md-4"><div class="gallery-tile" style="background:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80') center/cover"></div></div>
+            <div class="col-md-4"><div class="gallery-tile" style="background:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80') center/cover"></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span>Student Testimonials</span>
+            <h2>What students say</h2>
+        </div>
+        <div class="row g-4 mt-3">
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="glass-card testimonial-card">
+                    <p>“KDPIXCEL COLLAGE helped me discover programs that matched my goals, and the placement support gave me a strong start.”</p>
+                    <strong>Riya Sharma</strong>
+                    <span>B.Tech Student</span>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass-card testimonial-card">
+                    <p>“The faculty dashboards and course flow are clean, thoughtful, and easy for anyone to navigate.”</p>
+                    <strong>Arjun Mehta</strong>
+                    <span>MBA Student</span>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card testimonial-card">
+                    <p>“The portal gives a premium feel with powerful academic information and seamless admissions support.”</p>
+                    <strong>Priya Verma</strong>
+                    <span>BCA Student</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <span>Admissions</span>
+            <h2>Latest admissions and events</h2>
+        </div>
+        <div class="row g-4 mt-3">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="glass-card section-card h-100">
+                    <h3>Latest Admissions</h3>
+                    <ul class="list-unstyled premium-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Applications for 2026 intake now open.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Scholarship review window extended until 30 July.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Counseling sessions and campus tours available every weekend.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="glass-card section-card h-100">
+                    <h3>Upcoming Events</h3>
+                    <ul class="list-unstyled premium-list">
+                        <li><i class="fa-solid fa-calendar-days"></i> International Tech Summit — 15 Aug</li>
+                        <li><i class="fa-solid fa-calendar-days"></i> Industry Internship Drive — 18 Aug</li>
+                        <li><i class="fa-solid fa-calendar-days"></i> Innovation Hackathon — 25 Aug</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="glass-card section-card h-100">
+                    <h2>FAQs</h2>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How do I apply?</button></h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">You can submit your enquiry from the admission screen or contact the counselor directly.</div></div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Are scholarships available?</button></h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Merit and need-based scholarships are available across selected programs.</div></div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Do students receive internships?</button></h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Many programs include internships, industry projects, and placement mentoring support.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="glass-card section-card h-100">
+                    <h2>Newsletter Subscription</h2>
+                    <form class="row g-3">
+                        <div class="col-12">
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-primary">Subscribe Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-0">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="glass-card section-card h-100">
+                    <h2>Contact Admission Counselor</h2>
+                    <p>Reach out to our admissions team for personalized guidance on fees, courses, scholarships, and placements.</p>
+                    <p><i class="fa-solid fa-phone me-2"></i> +91 98765 43210</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> admissions@kdpixcel.edu</p>
+                    <p><i class="fa-solid fa-location-dot me-2"></i> 12 Knowledge Avenue, Green City</p>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="glass-card section-card h-100">
+                    <h2>Google Map</h2>
+                    <iframe class="map-frame" src="https://www.google.com/maps?q=India&z=5&output=embed" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

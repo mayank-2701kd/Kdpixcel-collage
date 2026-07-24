@@ -1,0 +1,196 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="courses-hero page-section pb-0">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <div class="glass-card p-4 p-lg-5">
+                    <span class="eyebrow">Discover Future-Ready Programs</span>
+                    <h1 class="display-5 fw-bold mb-3">Find the right course for your next big step.</h1>
+                    <p class="lead text-muted mb-4">Browse our dynamic catalog of career-building courses with placement data, fees, eligibility, and admission insights.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge-soft"><i class="fa-solid fa-graduation-cap me-1"></i>Course Finder</span>
+                        <span class="badge-soft"><i class="fa-solid fa-building-columns me-1"></i>Top Colleges</span>
+                        <span class="badge-soft"><i class="fa-solid fa-briefcase me-1"></i>Placements</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card p-4 hero-stat-grid">
+                    <div class="hero-stat-box"><strong>{{ courses.paginator.count|default:0 }}</strong><span>Courses</span></div>
+                    <div class="hero-stat-box"><strong>{{ departments.count|default:0 }}</strong><span>Departments</span></div>
+                    <div class="hero-stat-box"><strong>92%</strong><span>Avg. Placement</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-4">
+    <div class="container">
+        <div class="glass-card p-4 mb-4">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Search</label>
+                    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Course name, department, code...">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Department</label>
+                    <select name="department" class="form-select">
+                        <option value="">All</option>
+                        {% for department in departments %}
+                        <option value="{{ department.pk }}" {% if department.pk|stringformat:'s' == department %}selected{% endif %}>{{ department.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Degree</label>
+                    <input type="text" name="degree" value="{{ degree }}" class="form-control" placeholder="B.Tech">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Duration</label>
+                    <input type="text" name="duration" value="{{ duration }}" class="form-control" placeholder="4 Years">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Eligibility</label>
+                    <input type="text" name="eligibility" value="{{ eligibility }}" class="form-control" placeholder="12th Pass">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Fees</label>
+                    <select name="fees" class="form-select">
+                        <option value="">Any</option>
+                        <option value="under-2l" {% if fees == 'under-2l' %}selected{% endif %}>Under ₹2L</option>
+                        <option value="2l-5l" {% if fees == '2l-5l' %}selected{% endif %}>₹2L - ₹5L</option>
+                        <option value="5l-10l" {% if fees == '5l-10l' %}selected{% endif %}>₹5L - ₹10L</option>
+                        <option value="10l-plus" {% if fees == '10l-plus' %}selected{% endif %}>₹10L+</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="">Any</option>
+                        <option value="Open" {% if status == 'Open' %}selected{% endif %}>Open</option>
+                        <option value="Closed" {% if status == 'Closed' %}selected{% endif %}>Closed</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Rating</label>
+                    <select name="rating" class="form-select">
+                        <option value="">Any</option>
+                        <option value="4.5" {% if rating == '4.5' %}selected{% endif %}>4.5+</option>
+                        <option value="4.0" {% if rating == '4.0' %}selected{% endif %}>4.0+</option>
+                        <option value="3.5" {% if rating == '3.5' %}selected{% endif %}>3.5+</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Sort By</label>
+                    <select name="sort" class="form-select">
+                        <option value="popularity" {% if sort == 'popularity' %}selected{% endif %}>Popularity</option>
+                        <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+                        <option value="fees_low" {% if sort == 'fees_low' %}selected{% endif %}>Fees Low to High</option>
+                        <option value="fees_high" {% if sort == 'fees_high' %}selected{% endif %}>Fees High to Low</option>
+                        <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Rating</option>
+                    </select>
+                </div>
+                <div class="col-md-1 d-grid">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="section-heading mb-4">
+            <span>Featured Courses</span>
+            <h2>Programs designed for career success</h2>
+        </div>
+        <div class="row g-4 mb-5">
+            {% for course in featured_courses %}
+            <div class="col-md-6 col-xl-3">
+                <div class="glass-card course-mini-card h-100">
+                    <div class="mini-card-image">
+                        {% if course.image %}
+                        <img src="{{ course.image.url }}" alt="{{ course.title }}">
+                        {% else %}
+                        <div class="course-empty-image d-flex align-items-center justify-content-center text-primary"><i class="fa-solid fa-graduation-cap"></i></div>
+                        {% endif %}
+                    </div>
+                    <div class="mini-card-body">
+                        <div class="small-label">{{ course.department.name }}</div>
+                        <h4>{{ course.title }}</h4>
+                        <p>{{ course.short_description|default:course.overview|truncatechars:110 }}</p>
+                        <a href="{% url 'core:course-detail' course.slug %}" class="btn btn-sm btn-outline-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-muted">No featured courses are available yet.</div>
+            {% endfor %}
+        </div>
+
+        <div class="section-heading mb-4">
+            <span>Course Catalog</span>
+            <h2>Browse all available programs</h2>
+        </div>
+
+        <div class="row g-4">
+            {% for course in courses %}
+            <div class="col-lg-4 col-md-6">
+                <article class="glass-card course-card h-100">
+                    <div class="course-card-image">
+                        {% if course.image %}
+                        <img src="{{ course.image.url }}" alt="{{ course.title }}" class="img-fluid w-100">
+                        {% else %}
+                        <div class="course-empty-image d-flex align-items-center justify-content-center text-primary"><i class="fa-solid fa-graduation-cap fs-1"></i></div>
+                        {% endif %}
+                    </div>
+                    <div class="course-card-body">
+                        <div class="top-row d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span class="badge-soft">{{ course.department.name }}</span>
+                            <span class="badge-soft">{{ course.duration }}</span>
+                        </div>
+                        <h3>{{ course.title }}</h3>
+                        <div class="text-muted small mb-3">{{ course.degree_type|default:'Program' }} • {{ course.course_code|default:'N/A' }}</div>
+                        <p class="text-muted">{{ course.short_description|default:course.overview|truncatechars:140 }}</p>
+                        <div class="course-metadata">
+                            <div><span>Seats</span><strong>{{ course.total_seats }}</strong></div>
+                            <div><span>Eligibility</span><strong>{{ course.eligibility|default:'Not specified' }}</strong></div>
+                            <div><span>Fees</span><strong>{{ course.annual_fees|default:'N/A' }}</strong></div>
+                            <div><span>Status</span><strong>{{ course.admission_status }}</strong></div>
+                            <div><span>Rating</span><strong>{{ course.rating }} ★</strong></div>
+                            <div><span>Reviews</span><strong>{{ course.reviews_count }}</strong></div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            {% if course.brochure %}
+                            <a href="{{ course.brochure.url }}" class="btn btn-sm btn-primary" target="_blank" rel="noopener"><i class="fa-solid fa-download me-1"></i>Brochure</a>
+                            {% endif %}
+                            <a href="{% url 'core:course-detail' course.slug %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-eye me-1"></i>View Details</a>
+                            <button class="btn btn-sm btn-outline-secondary share-course-btn" data-url="{% url 'core:course-detail' course.slug %}"><i class="fa-solid fa-share-nodes me-1"></i>Share</button>
+                            <button class="btn btn-sm btn-outline-secondary wishlist-btn"><i class="fa-regular fa-heart me-1"></i>Wishlist</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="glass-card p-4 text-muted">No courses match your current search. Try changing the filters.</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if courses.has_other_pages %}
+        <nav aria-label="Course pagination" class="mt-4">
+            <ul class="pagination justify-content-center gap-2">
+                {% if courses.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ courses.previous_page_number }}{% if q %}&q={{ q }}{% endif %}{% if department %}&department={{ department }}{% endif %}{% if degree %}&degree={{ degree }}{% endif %}{% if duration %}&duration={{ duration }}{% endif %}{% if fees %}&fees={{ fees }}{% endif %}{% if eligibility %}&eligibility={{ eligibility }}{% endif %}{% if status %}&status={{ status }}{% endif %}{% if rating %}&rating={{ rating }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}">Previous</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">Page {{ courses.number }} of {{ courses.paginator.num_pages }}</span></li>
+                {% if courses.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ courses.next_page_number }}{% if q %}&q={{ q }}{% endif %}{% if department %}&department={{ department }}{% endif %}{% if degree %}&degree={{ degree }}{% endif %}{% if duration %}&duration={{ duration }}{% endif %}{% if fees %}&fees={{ fees }}{% endif %}{% if eligibility %}&eligibility={{ eligibility }}{% endif %}{% if status %}&status={{ status }}{% endif %}{% if rating %}&rating={{ rating }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}">Next</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

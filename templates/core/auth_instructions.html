@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="auth-section">
+    <div class="container auth-card">
+        <h2>Authentication Setup</h2>
+        <p>Use the login and registration pages to access role-specific dashboards.</p>
+        <ul>
+            <li><a href="{% url 'core:login' %}">Login</a></li>
+            <li><a href="{% url 'core:student-register' %}">Student Sign Up</a></li>
+            <li><a href="{% url 'core:faculty-register' %}">Faculty Sign Up</a></li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

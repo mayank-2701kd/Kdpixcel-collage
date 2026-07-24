@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="dashboard-section">
+    <div class="container admin-grid">
+        <aside class="dashboard-panel">
+            <h2>Admissions Inquiries</h2>
+            <p>View all submitted enquiries from prospective students.</p>
+            <a href="{% url 'core:admin-dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+        </aside>
+        <div class="dashboard-main">
+            <div class="dashboard-card table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inquiry in inquiries %}
+                            <tr>
+                                <td>{{ inquiry.full_name }}</td>
+                                <td>{{ inquiry.email }}</td>
+                                <td>{{ inquiry.desired_course }}</td>
+                                <td>{{ inquiry.submitted_at|date:'M d, Y H:i' }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">No admission inquiries yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

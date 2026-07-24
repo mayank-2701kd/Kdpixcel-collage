@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="auth-section">
+    <div class="container auth-card">
+        <h2>Edit Profile</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ user_form.non_field_errors }}
+            {% for field in user_form.visible_fields %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            {{ profile_form.non_field_errors }}
+            {% for field in profile_form.visible_fields %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

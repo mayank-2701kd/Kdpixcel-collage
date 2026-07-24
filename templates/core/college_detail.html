@@ -1,0 +1,108 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="page-section pb-0">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+                <div class="glass-card p-4 p-lg-5 h-100">
+                    <span class="eyebrow">College Details</span>
+                    <h1 class="display-5 fw-bold mb-3">{{ college.name }}</h1>
+                    <p class="lead text-muted">{{ college.overview }}</p>
+                    <div class="course-metadata mt-4">
+                        <div><span>NAAC</span><strong>{{ college.naac_grade|default:'A+' }}</strong></div>
+                        <div><span>NIRF</span><strong>{{ college.nirf_rank|default:'Top 20' }}</strong></div>
+                        <div><span>Fees</span><strong>{{ college.tuition_fees|default:'N/A' }}</strong></div>
+                        <div><span>Placement</span><strong>{{ college.placement_percentage|default:'94%' }}</strong></div>
+                        <div><span>Rating</span><strong>{{ college.rating }} ★</strong></div>
+                        <div><span>Faculty</span><strong>{{ college.faculty_strength|default:'450+' }}</strong></div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a href="{% url 'core:admissions' %}" class="btn btn-primary">Apply Now</a>
+                        <a href="{% url 'core:courses' %}" class="btn btn-outline-primary">Explore Courses</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card overflow-hidden h-100">
+                    {% if college.image %}
+                    <img src="{{ college.image.url }}" alt="{{ college.name }}" class="img-fluid w-100" style="height:100%;object-fit:cover;">
+                    {% else %}
+                    <div class="course-empty-image d-flex align-items-center justify-content-center text-primary" style="min-height:320px;"><i class="fa-solid fa-building-columns fs-1"></i></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section pt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <h3>Facilities</h3>
+                    <p>{{ college.facilities|default:'Smart classrooms, research labs, innovation labs, library, sports, incubation hub, hostel and student support.' }}</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <h3>Placements</h3>
+                    <p>{{ college.placements|default:'Strong placement partnerships with top recruiters across engineering, management, technology, consulting, and emerging sectors.' }}</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <h3>Scholarships</h3>
+                    <p>{{ college.scholarships|default:'Merit and need-based scholarships, endowment support, and industry-aligned fellowship opportunities.' }}</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <h3>Hostel</h3>
+                    <p>{{ college.hostel|default:'Safe residential accommodation, wellness support, Wi-Fi, cafeteria, and dedicated mentoring spaces for students.' }}</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <h3>Admission Process</h3>
+                    <p>{{ college.admission_process|default:'The college process includes registration, eligibility review, document verification, counseling, and fee payment confirmation.' }}</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <h3>Cutoff</h3>
+                    <p>{{ college.cutoff|default:'Competitive cutoffs are based on academic performance, state-level rankings, and course-specific demand.' }}</p>
+                </div>
+            </div>
+            {% if college.gallery.all %}
+            <div class="col-12">
+                <div class="glass-card p-4">
+                    <h3>Gallery</h3>
+                    <div class="row g-3 mt-2">
+                        {% for item in college.gallery.all %}
+                        <div class="col-md-4">
+                            <img src="{{ item.image.url }}" alt="{{ item.caption }}" class="img-fluid rounded-4" style="height:220px;object-fit:cover;width:100%;">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            <div class="col-12">
+                <div class="glass-card p-4">
+                    <h3>Departments and Courses</h3>
+                    <div class="row g-3 mt-2">
+                        {% for dept in college.departments.all %}
+                        <div class="col-md-4"><div class="badge-soft d-inline-block">{{ dept.name }}</div></div>
+                        {% empty %}
+                        <div class="col-12 text-muted">No departments linked to this college yet.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

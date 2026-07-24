@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="dashboard-panel">
+            <h2>{{ action }}</h2>
+            <p>Edit user account details and profile assignment.</p>
+            <a href="{% url 'core:admin-users' %}" class="btn btn-secondary">Back to Users</a>
+        </div>
+        <div class="dashboard-main">
+            <div class="dashboard-card">
+                <form method="post">
+                    {% csrf_token %}
+                    <h3>User Information</h3>
+                    {{ user_form.as_p }}
+                    <h3>Profile Data</h3>
+                    {{ profile_form.as_p }}
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

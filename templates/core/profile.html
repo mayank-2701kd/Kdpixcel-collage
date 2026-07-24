@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="dashboard-section">
+    <div class="container profile-card">
+        <h2>Profile Overview</h2>
+        <div class="profile-grid">
+            <div>
+                <p><strong>Username</strong></p>
+                <p>{{ request.user.username }}</p>
+            </div>
+            <div>
+                <p><strong>Email</strong></p>
+                <p>{{ request.user.email }}</p>
+            </div>
+            <div>
+                <p><strong>Role</strong></p>
+                <p>{{ request.user.profile.get_role_display }}</p>
+            </div>
+            <div>
+                <p><strong>Phone</strong></p>
+                <p>{{ request.user.profile.phone|default:'Not set' }}</p>
+            </div>
+            <div>
+                <p><strong>Department</strong></p>
+                <p>{{ request.user.profile.department.name if request.user.profile.department else 'None' }}</p>
+            </div>
+            <div>
+                <p><strong>Course</strong></p>
+                <p>{{ request.user.profile.course.title if request.user.profile.course else 'None' }}</p>
+            </div>
+            <div class="full-width">
+                <p><strong>Bio</strong></p>
+                <p>{{ request.user.profile.bio|default:'No bio added yet.' }}</p>
+            </div>
+        </div>
+        <div class="profile-actions">
+            <a href="{% url 'core:profile-edit' %}" class="btn btn-secondary">Edit Profile</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
